@@ -124,7 +124,9 @@ export default async function handler(req, res) {
     const hreflang = [['pt-br', '/blog/'], ['en', '/en/blog/'], ['x-default', '/blog/']]
       .map(([h, b]) => `  <link rel="alternate" hreflang="${h}" href="${SITE}${b}${post.slug}">`)
       .join('\n');
-    html = html.replace('</head>', `${hreflang}\n</head>`);
+    // Mesmo artigo em Markdown (api/llms.js), pra agentes de IA
+    const mdLink = `  <link rel="alternate" type="text/markdown" href="${BLOGBASE}/${post.slug}.md">`;
+    html = html.replace('</head>', `${hreflang}\n${mdLink}\n</head>`);
 
     if (lang === 'en') html = html.replace('<html lang="pt-BR">', '<html lang="en">');
 
